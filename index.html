@@ -1,0 +1,2261 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="terracotta">
+  <title>23 неправильні дієслова іспанської мови (A1+/A2) — Інтерактивний тренажер</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Terracotta style palette */
+      --background: #f9f3eb;
+      --surface-container-low: #f3e9dc;
+      --surface-container: #ede0d0;
+      --surface-container-high: #e4d4c0;
+
+      --on-surface: #261b15;
+      --on-surface-variant: #57483f;
+
+      --outline: #9e8a78;
+      --outline-variant: #dfd0be;
+      --border-secondary: #c4b29e;
+      --border-featured: #c98a6b;
+      --border-emerald: #b5d6c9;
+
+      --primary: #b84a24;
+      --primary-hover: #9f3e1d;
+      --on-primary: #ffffff;
+      --primary-container: #f7ebe0;
+      --on-primary-container: #7d2e12;
+      --secondary: #8f6524;
+      --tertiary: #1d6356;
+      --tertiary-container: #e1efe9;
+      --on-tertiary-container: #13473d;
+      --error: #b82929;
+      --error-container: #fae6e6;
+      --on-error-container: #7d1b1b;
+      --on-error: #ffffff;
+
+      /* Boot ("la bota") semantic zones */
+      --boot-red-bg: #fae9e2;
+      --boot-red-border: #c96442;
+      --boot-red-ink: #7d2e12;
+      --boot-green-bg: #e1efe9;
+      --boot-green-border: #49877a;
+      --boot-green-ink: #13473d;
+
+      /* Data series */
+      --data-1: #b84a24;
+      --data-2: #1d6356;
+      --data-3: #b5893e;
+      --data-4: #8c3838;
+      --data-context: #a39384;
+
+      /* Fonts (Inter first for crisp Cyrillic + Spanish diacritics) */
+      --font-headline: 'Cormorant Garamond', 'Inter', serif;
+      --font-body: 'Inter', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Inter', 'Plus Jakarta Sans', sans-serif;
+
+      /* Shape */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.75rem;
+      --rounded-arch: 28px 28px 6px 6px;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --soft-shadow: 0 4px 18px rgb(38 27 21 / 0.04);
+      --soft-shadow-raised: 0 8px 28px rgb(38 27 21 / 0.07);
+      --warm-hairline: 1px solid var(--outline-variant);
+      --brass-gradient: linear-gradient(90deg, var(--outline-variant), var(--data-3), var(--outline-variant));
+
+      /* Shared semantic tokens */
+      --positive: var(--tertiary);
+      --warning: var(--secondary);
+      --focus: var(--primary);
+
+      /* Type scale (tool form with Cormorant display adjustment) */
+      --display-size: clamp(2rem, 1.45rem + 2vw, 3rem);
+      --headline-size: clamp(1.45rem, 1.15rem + 0.9vw, 1.95rem);
+      --subhead-size: clamp(1.1rem, 1rem + 0.35vw, 1.3rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    [hidden] { display: none !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1160px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography helpers */
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin: 0 0 var(--space-xs);
+    }
+
+    .hero-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md);
+    }
+    .hero-title em {
+      font-style: italic;
+      color: var(--primary);
+    }
+
+    .hero-lede {
+      max-width: 65ch;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-lg);
+      font-size: 1.03rem;
+      line-height: 1.6;
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs);
+    }
+    .section-title em {
+      font-style: italic;
+      color: var(--primary);
+    }
+
+    .section-desc {
+      max-width: 65ch;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Brass diamond rule */
+    .ornament-rule {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-block: var(--space-md);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    .ornament-rule::before,
+    .ornament-rule::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--brass-gradient);
+    }
+
+    /* Quick navigation & badges */
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--warm-hairline);
+      margin-bottom: var(--space-lg);
+    }
+
+    .nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--border-secondary);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.875rem;
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .nav-pill:hover {
+      background-color: var(--primary-container);
+      border-color: var(--border-featured);
+    }
+
+    .badge-emerald {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: 1px solid var(--border-emerald);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .badge-terracotta {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 1px solid var(--border-featured);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    /* Arch KPI & Group cards */
+    .arch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .arch-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-lg) var(--space-md) var(--space-md);
+      text-align: center;
+      box-shadow: var(--soft-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      justify-content: center;
+    }
+    .arch-card.is-featured {
+      background: var(--primary-container);
+      border-color: var(--border-featured);
+    }
+    .arch-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+    .arch-figure {
+      font-family: var(--font-headline);
+      font-size: clamp(1.75rem, 1.4rem + 1vw, 2.35rem);
+      font-weight: 600;
+      line-height: 1.1;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+    .arch-caption {
+      font-size: 0.85rem;
+      color: var(--tertiary);
+      font-weight: 600;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: 1px solid transparent;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--soft-shadow);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--primary-hover);
+      box-shadow: var(--soft-shadow-raised);
+    }
+
+    .btn-secondary {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--border-secondary);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background-color: var(--surface-container);
+    }
+
+    .btn-emerald {
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border-color: var(--border-emerald);
+    }
+    .btn-emerald:hover:not(:disabled) {
+      background-color: var(--tertiary);
+      color: var(--on-primary);
+    }
+
+    /* Filter pills / tabs inside sections */
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .filter-pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--border-secondary);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .filter-pill:hover {
+      background-color: var(--surface-container);
+    }
+    .filter-pill[aria-pressed="true"] {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Section containers */
+    .studio-section {
+      background-color: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--soft-shadow);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--warm-hairline);
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* Inputs & selects */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .input-control, .select-control {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--background);
+      color: var(--on-surface);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      font-size: 1rem;
+      transition: box-shadow var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .select-control {
+      padding-right: var(--space-xl);
+      cursor: pointer;
+    }
+    .input-control:focus, .select-control:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-container);
+    }
+    .input-control.is-correct {
+      background-color: var(--tertiary-container);
+      border-color: var(--tertiary);
+      color: var(--on-tertiary-container);
+    }
+    .input-control.is-wrong {
+      background-color: var(--error-container);
+      border-color: var(--error);
+      color: var(--on-error-container);
+    }
+
+    /* Diacritics bar */
+    .accent-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      background-color: var(--surface-container);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--warm-hairline);
+    }
+    .accent-bar-label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      margin-right: var(--space-xs);
+    }
+    .accent-btn {
+      min-width: 44px;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: 1px solid var(--border-secondary);
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .accent-btn:hover {
+      background-color: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+    }
+
+    /* ============================================================
+       SECTION 1: FLASHCARDS
+       ============================================================ */
+    .flashcard-stage {
+      display: grid;
+      gap: var(--space-lg);
+      justify-items: center;
+    }
+
+    .flashcard-meta {
+      width: 100%;
+      max-width: 580px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+    }
+
+    .flip-card-wrap {
+      width: 100%;
+      max-width: 580px;
+      perspective: 1100px;
+    }
+
+    .flip-card {
+      position: relative;
+      width: 100%;
+      min-height: 280px;
+      padding: 0;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      transform-style: preserve-3d;
+      transition: transform var(--dur-long) var(--ease-out);
+      text-align: center;
+    }
+    .flip-card.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-md);
+      box-shadow: var(--soft-shadow-raised);
+    }
+
+    .flip-front {
+      background-color: var(--background);
+      border: 2px solid var(--border-featured);
+    }
+
+    .flip-back {
+      background-color: var(--primary-container);
+      border: 2px solid var(--primary);
+      transform: rotateY(180deg);
+    }
+
+    .card-verb-es {
+      font-family: var(--font-headline);
+      font-size: clamp(2.25rem, 1.8rem + 1.8vw, 3.25rem);
+      font-weight: 700;
+      color: var(--on-surface);
+      line-height: 1.1;
+    }
+
+    .card-translation-uk {
+      font-family: var(--font-headline);
+      font-size: clamp(1.75rem, 1.4rem + 1.1vw, 2.35rem);
+      font-weight: 600;
+      color: var(--on-primary-container);
+      line-height: 1.25;
+    }
+
+    .card-hint-line {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    .card-yo-pill {
+      display: inline-block;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background-color: var(--background);
+      border: 1px solid var(--border-featured);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .flashcard-actions {
+      width: 100%;
+      max-width: 580px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .flashcard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .mini-card {
+      min-height: 148px;
+      padding: var(--space-md);
+      border-radius: var(--rounded-lg);
+      border: 1px solid var(--outline-variant);
+      background-color: var(--background);
+      color: var(--on-surface);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      text-align: center;
+      box-shadow: var(--soft-shadow);
+      transition: transform var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .mini-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-featured);
+    }
+    .mini-card.is-flipped {
+      background-color: var(--primary-container);
+      border-color: var(--primary);
+    }
+    .mini-card-es {
+      font-family: var(--font-headline);
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .mini-card-uk {
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: var(--on-primary-container);
+      line-height: 1.35;
+    }
+    .mini-card-sub {
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* ============================================================
+       SECTION 2: LA BOTA (THE BOOT)
+       ============================================================ */
+    .models-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(295px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .model-card {
+      background-color: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+      box-shadow: var(--soft-shadow);
+    }
+
+    .model-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--warm-hairline);
+      padding-bottom: var(--space-sm);
+    }
+    .model-verb {
+      font-family: var(--font-headline);
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .model-tag {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    /* L-shaped Boot Grid (2 columns x 3 rows)
+       Left column: yo, tú, él/ella/ud. (RED)
+       Right top/mid: nosotros/nosotras, vosotros/vosotras (GREEN)
+       Bottom right (toe of boot): ellos/ellas/uds. (RED)
+       Together, yo + tú + él/ella/ud. + ellos/ellas/uds. form the red L-boot! */
+    .bota-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 0;
+      position: relative;
+    }
+
+    .bota-cell {
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Red Boot Shaft (yo, tú, él/ella/ud.) + Boot Toe (ellos/ellas/uds.) */
+    .bota-red-1 {
+      grid-column: 1;
+      grid-row: 1;
+      background-color: var(--boot-red-bg);
+      border-top: 2px solid var(--boot-red-border);
+      border-left: 2px solid var(--boot-red-border);
+      border-right: 2px solid var(--boot-red-border);
+      border-bottom: 1px dashed var(--boot-red-border);
+      border-top-left-radius: var(--rounded-lg);
+      border-top-right-radius: var(--rounded-lg);
+    }
+    .bota-red-2 {
+      grid-column: 1;
+      grid-row: 2;
+      background-color: var(--boot-red-bg);
+      border-left: 2px solid var(--boot-red-border);
+      border-right: 2px solid var(--boot-red-border);
+      border-bottom: 1px dashed var(--boot-red-border);
+    }
+    .bota-red-3 {
+      grid-column: 1;
+      grid-row: 3;
+      background-color: var(--boot-red-bg);
+      border-left: 2px solid var(--boot-red-border);
+      border-bottom: 2px solid var(--boot-red-border);
+      border-right: 1px dashed var(--boot-red-border);
+      border-bottom-left-radius: var(--rounded-lg);
+    }
+    .bota-red-6 {
+      grid-column: 2;
+      grid-row: 3;
+      background-color: var(--boot-red-bg);
+      border-top: 2px solid var(--boot-red-border);
+      border-right: 2px solid var(--boot-red-border);
+      border-bottom: 2px solid var(--boot-red-border);
+      border-top-right-radius: 22px;
+      border-bottom-right-radius: var(--rounded-lg);
+    }
+
+    /* Green Outside-Boot Zone (nosotros/nosotras, vosotros/vosotras) */
+    .bota-green-4 {
+      grid-column: 2;
+      grid-row: 1;
+      margin-left: var(--space-sm);
+      background-color: var(--boot-green-bg);
+      border-top: 2px solid var(--boot-green-border);
+      border-left: 2px solid var(--boot-green-border);
+      border-right: 2px solid var(--boot-green-border);
+      border-bottom: 1px dashed var(--boot-green-border);
+      border-top-left-radius: var(--rounded-lg);
+      border-top-right-radius: var(--rounded-lg);
+    }
+    .bota-green-5 {
+      grid-column: 2;
+      grid-row: 2;
+      margin-left: var(--space-sm);
+      margin-bottom: var(--space-sm);
+      background-color: var(--boot-green-bg);
+      border-left: 2px solid var(--boot-green-border);
+      border-right: 2px solid var(--boot-green-border);
+      border-bottom: 2px solid var(--boot-green-border);
+      border-bottom-left-radius: var(--rounded-lg);
+      border-bottom-right-radius: var(--rounded-lg);
+    }
+
+    .bota-pronoun {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .bota-red-1 .bota-pronoun,
+    .bota-red-2 .bota-pronoun,
+    .bota-red-3 .bota-pronoun,
+    .bota-red-6 .bota-pronoun {
+      color: var(--boot-red-ink);
+    }
+    .bota-green-4 .bota-pronoun,
+    .bota-green-5 .bota-pronoun {
+      color: var(--boot-green-ink);
+    }
+
+    .bota-example-form {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .bota-stem-hi {
+      color: var(--primary);
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .bota-green-hi {
+      color: var(--tertiary);
+      font-weight: 700;
+    }
+
+    .bota-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      font-size: 0.875rem;
+    }
+    .legend-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 600;
+    }
+    .legend-red {
+      background-color: var(--boot-red-bg);
+      color: var(--boot-red-ink);
+      border: 1px solid var(--boot-red-border);
+    }
+    .legend-green {
+      background-color: var(--boot-green-bg);
+      color: var(--boot-green-ink);
+      border: 1px solid var(--boot-green-border);
+    }
+
+    /* Interactive boot panel */
+    .trainer-box {
+      background-color: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .bota-trainer-grid .bota-cell {
+      padding: var(--space-md);
+    }
+    .bota-input-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .bota-input-row .input-control {
+      width: 100%;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 24px;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+    .status-ok { color: var(--positive); }
+    .status-err { color: var(--error); }
+
+    .feedback-banner {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      display: none;
+    }
+    .feedback-banner.is-visible { display: block; }
+    .feedback-banner.is-success {
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: 1px solid var(--border-emerald);
+    }
+    .feedback-banner.is-error {
+      background-color: var(--error-container);
+      color: var(--on-error-container);
+      border: 1px solid var(--error);
+    }
+
+    /* ============================================================
+       SECTION 3: PRACTICAL EXERCISES (100% SPANISH CONTENT)
+       ============================================================ */
+    .exercise-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .ex-card {
+      background-color: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .ex-label {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-sm);
+      font-size: 1.05rem;
+      line-height: 1.5;
+      color: var(--on-surface);
+      cursor: pointer;
+    }
+
+    .ex-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 28px;
+      border-radius: var(--rounded-full);
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      font-size: 0.8rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .ex-blank-mark {
+      display: inline-block;
+      min-width: 72px;
+      border-bottom: 2px solid var(--outline);
+      text-align: center;
+      color: var(--primary);
+      font-weight: 700;
+      padding-inline: var(--space-xs);
+    }
+
+    .ex-input-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-left: var(--space-xl);
+    }
+    .ex-input-row .input-control {
+      flex: 1 1 220px;
+      max-width: 320px;
+    }
+
+    .ex-item-msg {
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Container queries for compact card panels */
+    .card-container { container-type: inline-size; }
+    @container (max-width: 440px) {
+      .bota-trainer-grid .bota-cell {
+        padding: var(--space-sm);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-sm);
+        gap: var(--space-lg);
+      }
+      .studio-section {
+        padding: var(--space-md);
+      }
+      .trainer-box {
+        padding: var(--space-md);
+      }
+      .bota-trainer-grid {
+        grid-template-columns: 1fr;
+        gap: var(--space-xs);
+      }
+      .bota-trainer-grid .bota-red-1,
+      .bota-trainer-grid .bota-red-2,
+      .bota-trainer-grid .bota-red-3,
+      .bota-trainer-grid .bota-red-6,
+      .bota-trainer-grid .bota-green-4,
+      .bota-trainer-grid .bota-green-5 {
+        grid-column: 1;
+        grid-row: auto;
+        margin: 0;
+        border: 2px solid var(--boot-red-border);
+        border-radius: var(--rounded);
+      }
+      .bota-trainer-grid .bota-green-4,
+      .bota-trainer-grid .bota-green-5 {
+        border-color: var(--boot-green-border);
+      }
+      .ex-input-row {
+        padding-left: 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- HEADER -->
+    <header>
+      <div class="top-bar">
+        <span class="badge-terracotta">Рівень A1+ / A2 · Presente de Indicativo</span>
+        <nav class="nav-pills" aria-label="Розділи тренажера">
+          <a class="nav-pill" href="#flashcards">1. Флеш-картки</a>
+          <a class="nav-pill" href="#bota">2. Чобіток (La Bota)</a>
+          <a class="nav-pill" href="#exercises">3. Практичні вправи</a>
+        </nav>
+      </div>
+
+      <p class="kicker">Іспанська граматика · Студія тренування</p>
+      <h1 class="hero-title">23 неправильні <em>дієслова</em> іспанської мови</h1>
+      <p class="hero-lede">
+        Системний тренажер для заучування значень і відпрацювання відмінювання в теперішньому часі:
+        дієслова на <strong>-cer</strong>, на <strong>-ducir</strong> та близькі, і дієслова на <strong>-uir</strong> за принципом «чобітка».
+      </p>
+
+      <div class="arch-grid" aria-label="Огляд прогресу">
+        <div class="arch-card is-featured">
+          <span class="arch-label">Усього в базі</span>
+          <span class="arch-figure">23</span>
+          <span class="arch-caption">дієслова у 3 групах</span>
+        </div>
+        <div class="arch-card">
+          <span class="arch-label">Флеш-картки</span>
+          <span class="arch-figure" id="kpi-flashcards">0 / 23</span>
+          <span class="arch-caption">відмічено як вивчені</span>
+        </div>
+        <div class="arch-card">
+          <span class="arch-label">Чобіток (La Bota)</span>
+          <span class="arch-figure" id="kpi-bota">0 / 23</span>
+          <span class="arch-caption">відмінено без помилок</span>
+        </div>
+        <div class="arch-card">
+          <span class="arch-label">Вправи у реченнях</span>
+          <span class="arch-figure" id="kpi-exercises">0 / 30</span>
+          <span class="arch-caption">правильних відповідей</span>
+        </div>
+      </div>
+
+      <div class="ornament-rule" aria-hidden="true">◆ Тренажер ◆</div>
+    </header>
+
+    <!-- ============================================================
+         SECTION 1: INTERACTIVE FLASHCARDS
+         ============================================================ -->
+    <section class="studio-section" id="flashcards" aria-labelledby="heading-flashcards">
+      <div class="section-header">
+        <div>
+          <p class="kicker">Розділ 1 · Лексика</p>
+          <h2 class="section-title" id="heading-flashcards">Інтерактивні <em>флеш-картки</em></h2>
+          <p class="section-desc">
+            На лицьовій стороні вказано лише іспанське дієслово. Натисніть на картку (або клавішу Пробіл), щоб побачити український переклад на звороті.
+          </p>
+        </div>
+        <span class="badge-emerald" id="flashcard-mastered-pill">Вивчено: 0 / 23</span>
+      </div>
+
+      <div class="controls-row">
+        <div class="pill-group" role="group" aria-label="Фільтр за групою дієслів">
+          <button type="button" class="filter-pill" data-group="all" aria-pressed="true" onclick="setFlashcardGroup('all')">Усі (23)</button>
+          <button type="button" class="filter-pill" data-group="cer" aria-pressed="false" onclick="setFlashcardGroup('cer')">1. -cer → -zco (9)</button>
+          <button type="button" class="filter-pill" data-group="ducir" aria-pressed="false" onclick="setFlashcardGroup('ducir')">2. -ducir та близькі (8)</button>
+          <button type="button" class="filter-pill" data-group="uir" aria-pressed="false" onclick="setFlashcardGroup('uir')">3. -uir → -uyo (6)</button>
+        </div>
+
+        <div class="action-row">
+          <button type="button" class="btn btn-secondary" id="btn-view-mode" onclick="toggleFlashcardView()">Сітка карток</button>
+          <button type="button" class="btn btn-secondary" onclick="shuffleFlashcards()">Перемішати</button>
+        </div>
+      </div>
+
+      <!-- Deck View -->
+      <div class="flashcard-stage" id="flashcard-deck-view">
+        <div class="flashcard-meta">
+          <span id="flashcard-counter">Картка 1 з 23</span>
+          <span id="flashcard-status-tag">Ще не вивчено</span>
+        </div>
+
+        <div class="flip-card-wrap">
+          <button type="button" class="flip-card" id="main-flashcard" aria-pressed="false" onclick="flipMainCard()">
+            <span class="flip-face flip-front">
+              <span class="badge-terracotta" id="fc-front-group">Група 1</span>
+              <span class="card-verb-es" id="fc-front-verb" lang="es">conocer</span>
+              <span class="card-hint-line">Натисніть, щоб відкрити переклад на звороті</span>
+            </span>
+            <span class="flip-face flip-back">
+              <span class="kicker">Переклад</span>
+              <span class="card-translation-uk" id="fc-back-uk">бути знайомим</span>
+              <span class="card-yo-pill" id="fc-back-yo" lang="es">yo conozco</span>
+              <span class="card-hint-line" id="fc-back-inf" lang="es">conocer</span>
+            </span>
+          </button>
+        </div>
+
+        <div class="flashcard-actions">
+          <button type="button" class="btn btn-secondary" onclick="prevFlashcard()">← Попередня</button>
+          <div class="action-row">
+            <button type="button" class="btn btn-emerald" id="btn-mark-known" onclick="toggleCardKnown()">Знаю ✓</button>
+            <button type="button" class="btn btn-secondary" onclick="markCardRepeat()">Повторити</button>
+          </div>
+          <button type="button" class="btn btn-primary" onclick="nextFlashcard()">Наступна →</button>
+        </div>
+      </div>
+
+      <!-- Grid View -->
+      <div class="flashcard-grid" id="flashcard-grid-view" hidden></div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 2: CONJUGATION TRAINER ("LA BOTA")
+         ============================================================ -->
+    <section class="studio-section card-container" id="bota" aria-labelledby="heading-bota">
+      <div class="section-header">
+        <div>
+          <p class="kicker">Розділ 2 · Граматика</p>
+          <h2 class="section-title" id="heading-bota">Відмінювання за принципом <em>«чобітка»</em> (la bota)</h2>
+          <p class="section-desc">
+            Особи всередині «чобітка» (зліва та знизу) підсвічені червоним — тут діють особливі основи або вставка <strong>-y-</strong>. Особи <strong>nosotros/nosotras</strong> та <strong>vosotros/vosotras</strong> (справа, зелений колір) зберігають регулярну основу інфінітива.
+          </p>
+        </div>
+        <span class="badge-emerald" id="bota-mastered-pill">Відпрацьовано: 0 / 23</span>
+      </div>
+
+      <div class="bota-legend" aria-label="Пояснення кольорів чобітка">
+        <span class="legend-chip legend-red">Чобіток (червоний): yo, tú, él/ella/ud. (зліва) + ellos/ellas/uds. (знизу)</span>
+        <span class="legend-chip legend-green">Поза чобітком (зелений): nosotros/nosotras, vosotros/vosotras (справа)</span>
+      </div>
+
+      <!-- Three Model Examples -->
+      <div>
+        <p class="kicker">Зразки для трьох моделей</p>
+        <div class="models-grid">
+          <!-- Model 1: conocer -->
+          <article class="model-card">
+            <div class="model-header">
+              <span class="model-verb" lang="es">conocer</span>
+              <span class="model-tag">Модель 1 · -cer (yo → -zco)</span>
+            </div>
+            <div class="bota-grid" lang="es">
+              <div class="bota-cell bota-red-1">
+                <span class="bota-pronoun">yo</span>
+                <span class="bota-example-form">cono<span class="bota-stem-hi">zco</span></span>
+              </div>
+              <div class="bota-cell bota-green-4">
+                <span class="bota-pronoun">nosotros / nosotras</span>
+                <span class="bota-example-form">conoc<span class="bota-green-hi">emos</span></span>
+              </div>
+              <div class="bota-cell bota-red-2">
+                <span class="bota-pronoun">tú</span>
+                <span class="bota-example-form">conoces</span>
+              </div>
+              <div class="bota-cell bota-green-5">
+                <span class="bota-pronoun">vosotros / vosotras</span>
+                <span class="bota-example-form">conoc<span class="bota-green-hi">éis</span></span>
+              </div>
+              <div class="bota-cell bota-red-3">
+                <span class="bota-pronoun">él / ella / ud.</span>
+                <span class="bota-example-form">conoce</span>
+              </div>
+              <div class="bota-cell bota-red-6">
+                <span class="bota-pronoun">ellos / ellas / uds.</span>
+                <span class="bota-example-form">conocen</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Model 2: traducir -->
+          <article class="model-card">
+            <div class="model-header">
+              <span class="model-verb" lang="es">traducir</span>
+              <span class="model-tag">Модель 2 · -ducir (yo → -duzco)</span>
+            </div>
+            <div class="bota-grid" lang="es">
+              <div class="bota-cell bota-red-1">
+                <span class="bota-pronoun">yo</span>
+                <span class="bota-example-form">tradu<span class="bota-stem-hi">zco</span></span>
+              </div>
+              <div class="bota-cell bota-green-4">
+                <span class="bota-pronoun">nosotros / nosotras</span>
+                <span class="bota-example-form">traduc<span class="bota-green-hi">imos</span></span>
+              </div>
+              <div class="bota-cell bota-red-2">
+                <span class="bota-pronoun">tú</span>
+                <span class="bota-example-form">traduces</span>
+              </div>
+              <div class="bota-cell bota-green-5">
+                <span class="bota-pronoun">vosotros / vosotras</span>
+                <span class="bota-example-form">traduc<span class="bota-green-hi">ís</span></span>
+              </div>
+              <div class="bota-cell bota-red-3">
+                <span class="bota-pronoun">él / ella / ud.</span>
+                <span class="bota-example-form">traduce</span>
+              </div>
+              <div class="bota-cell bota-red-6">
+                <span class="bota-pronoun">ellos / ellas / uds.</span>
+                <span class="bota-example-form">traducen</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Model 3: construir -->
+          <article class="model-card">
+            <div class="model-header">
+              <span class="model-verb" lang="es">construir</span>
+              <span class="model-tag">Модель 3 · -uir (+ -y- у чобітку)</span>
+            </div>
+            <div class="bota-grid" lang="es">
+              <div class="bota-cell bota-red-1">
+                <span class="bota-pronoun">yo</span>
+                <span class="bota-example-form">constru<span class="bota-stem-hi">y</span>o</span>
+              </div>
+              <div class="bota-cell bota-green-4">
+                <span class="bota-pronoun">nosotros / nosotras</span>
+                <span class="bota-example-form">constru<span class="bota-green-hi">imos</span></span>
+              </div>
+              <div class="bota-cell bota-red-2">
+                <span class="bota-pronoun">tú</span>
+                <span class="bota-example-form">constru<span class="bota-stem-hi">y</span>es</span>
+              </div>
+              <div class="bota-cell bota-green-5">
+                <span class="bota-pronoun">vosotros / vosotras</span>
+                <span class="bota-example-form">constru<span class="bota-green-hi">ís</span></span>
+              </div>
+              <div class="bota-cell bota-red-3">
+                <span class="bota-pronoun">él / ella / ud.</span>
+                <span class="bota-example-form">constru<span class="bota-stem-hi">y</span>e</span>
+              </div>
+              <div class="bota-cell bota-red-6">
+                <span class="bota-pronoun">ellos / ellas / uds.</span>
+                <span class="bota-example-form">constru<span class="bota-stem-hi">y</span>en</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- Interactive Boot Trainer -->
+      <div class="trainer-box">
+        <div class="controls-row">
+          <div class="field-group">
+            <label class="field-label" for="bota-verb-select">Оберіть дієслово для відмінювання:</label>
+            <select class="select-control" id="bota-verb-select" onchange="selectBotaVerb(this.value)"></select>
+          </div>
+          <div class="action-row">
+            <button type="button" class="btn btn-secondary" onclick="pickRandomBotaVerb()">Випадкове дієслово</button>
+          </div>
+        </div>
+
+        <div class="accent-bar" aria-label="Швидке вставлення іспанських символів">
+          <span class="accent-bar-label">Іспанські символи:</span>
+          <button type="button" class="accent-btn" onmousedown="event.preventDefault()" onclick="insertAccentChar('á')">á</button>
+          <button type="button" class="accent-btn" onmousedown="event.preventDefault()" onclick="insertAccentChar('é')">é</button>
+          <button type="button" class="accent-btn" onmousedown="event.preventDefault()" onclick="insertAccentChar('í')">í</button>
+          <button type="button" class="accent-btn" onmousedown="event.preventDefault()" onclick="insertAccentChar('ó')">ó</button>
+          <button type="button" class="accent-btn" onmousedown="event.preventDefault()" onclick="insertAccentChar('ú')">ú</button>
+          <button type="button" class="accent-btn" onmousedown="event.preventDefault()" onclick="insertAccentChar('ñ')">ñ</button>
+        </div>
+
+        <div class="bota-grid bota-trainer-grid" lang="es">
+          <div class="bota-cell bota-red-1">
+            <label class="bota-pronoun" for="bota-in-0">yo</label>
+            <div class="bota-input-row">
+              <input class="input-control" id="bota-in-0" type="text" autocomplete="off" autocapitalize="none" spellcheck="false">
+              <span class="status-badge" id="bota-st-0" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <div class="bota-cell bota-green-4">
+            <label class="bota-pronoun" for="bota-in-3">nosotros / nosotras</label>
+            <div class="bota-input-row">
+              <input class="input-control" id="bota-in-3" type="text" autocomplete="off" autocapitalize="none" spellcheck="false">
+              <span class="status-badge" id="bota-st-3" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <div class="bota-cell bota-red-2">
+            <label class="bota-pronoun" for="bota-in-1">tú</label>
+            <div class="bota-input-row">
+              <input class="input-control" id="bota-in-1" type="text" autocomplete="off" autocapitalize="none" spellcheck="false">
+              <span class="status-badge" id="bota-st-1" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <div class="bota-cell bota-green-5">
+            <label class="bota-pronoun" for="bota-in-4">vosotros / vosotras</label>
+            <div class="bota-input-row">
+              <input class="input-control" id="bota-in-4" type="text" autocomplete="off" autocapitalize="none" spellcheck="false">
+              <span class="status-badge" id="bota-st-4" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <div class="bota-cell bota-red-3">
+            <label class="bota-pronoun" for="bota-in-2">él / ella / ud.</label>
+            <div class="bota-input-row">
+              <input class="input-control" id="bota-in-2" type="text" autocomplete="off" autocapitalize="none" spellcheck="false">
+              <span class="status-badge" id="bota-st-2" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <div class="bota-cell bota-red-6">
+            <label class="bota-pronoun" for="bota-in-5">ellos / ellas / uds.</label>
+            <div class="bota-input-row">
+              <input class="input-control" id="bota-in-5" type="text" autocomplete="off" autocapitalize="none" spellcheck="false">
+              <span class="status-badge" id="bota-st-5" aria-live="polite"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="feedback-banner" id="bota-feedback" role="status" aria-live="polite"></div>
+
+        <div class="action-row">
+          <button type="button" class="btn btn-primary" onclick="checkBota()">Перевірити</button>
+          <button type="button" class="btn btn-secondary" onclick="clearBota()">Очистити</button>
+          <button type="button" class="btn btn-secondary" onclick="nextBotaVerb()">Наступне</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 3: PRACTICAL SENTENCE EXERCISES (STRICTLY SPANISH TEXT)
+         ============================================================ -->
+    <section class="studio-section" id="exercises" aria-labelledby="heading-exercises">
+      <div class="section-header">
+        <div>
+          <p class="kicker">Розділ 3 · Практика</p>
+          <h2 class="section-title" id="heading-exercises">Практичні вправи у <em>реченнях</em></h2>
+          <p class="section-desc">
+            Впишіть правильну форму дієслова у Presente de Indicativo. Текст завдань подано виключно іспанською мовою без підказок і перекладу.
+          </p>
+        </div>
+        <span class="badge-emerald" id="ex-score-pill">Правильно: 0 / 30</span>
+      </div>
+
+      <div class="controls-row">
+        <div class="pill-group" role="group" aria-label="Вибір серії вправ" id="ex-set-pills">
+          <button type="button" class="filter-pill" data-set="0" aria-pressed="true" onclick="selectExerciseSet(0)">Серія 1</button>
+          <button type="button" class="filter-pill" data-set="1" aria-pressed="false" onclick="selectExerciseSet(1)">Серія 2</button>
+          <button type="button" class="filter-pill" data-set="2" aria-pressed="false" onclick="selectExerciseSet(2)">Серія 3</button>
+          <button type="button" class="filter-pill" data-set="3" aria-pressed="false" onclick="selectExerciseSet(3)">Серія 4</button>
+          <button type="button" class="filter-pill" data-set="4" aria-pressed="false" onclick="selectExerciseSet(4)">Серія 5</button>
+        </div>
+      </div>
+
+      <div class="accent-bar" aria-label="Швидке вставлення іспанських символів для вправ">
+        <span class="accent-bar-label">Іспанські символи:</span>
+        <button type="button" class="accent-btn" onmousedown="event.preventDefault()" onclick="insertAccentChar('á')">á</button>
+        <button type="button" class="accent-btn" onmousedown="event.preventDefault()" onclick="insertAccentChar('é')">é</button>
+        <button type="button" class="accent-btn" onmousedown="event.preventDefault()" onclick="insertAccentChar('í')">í</button>
+        <button type="button" class="accent-btn" onmousedown="event.preventDefault()" onclick="insertAccentChar('ó')">ó</button>
+        <button type="button" class="accent-btn" onmousedown="event.preventDefault()" onclick="insertAccentChar('ú')">ú</button>
+        <button type="button" class="accent-btn" onmousedown="event.preventDefault()" onclick="insertAccentChar('ñ')">ñ</button>
+      </div>
+
+      <div class="exercise-list" id="exercise-list" lang="es"></div>
+
+      <div class="feedback-banner" id="ex-feedback" role="status" aria-live="polite"></div>
+
+      <div class="action-row">
+        <button type="button" class="btn btn-primary" onclick="checkExercises()">Перевірити</button>
+        <button type="button" class="btn btn-secondary" onclick="clearExercises()">Очистити</button>
+        <button type="button" class="btn btn-secondary" onclick="nextExerciseSet()">Наступне</button>
+      </div>
+    </section>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // DATA: 23 Irregular Spanish Verbs (Strict user translations & forms)
+    // =========================================================================
+    const VERBS = [
+      // Group 1: -cer (yo -> -zco)
+      {
+        id: `conocer`,
+        infinitive: `conocer`,
+        group: `cer`,
+        groupLabel: `Група 1 · -cer (yo → -zco)`,
+        uk: `бути знайомим`,
+        forms: [`conozco`, `conoces`, `conoce`, `conocemos`, `conocéis`, `conocen`]
+      },
+      {
+        id: `agradecer`,
+        infinitive: `agradecer`,
+        group: `cer`,
+        groupLabel: `Група 1 · -cer (yo → -zco)`,
+        uk: `дякувати`,
+        forms: [`agradezco`, `agradeces`, `agradece`, `agradecemos`, `agradecéis`, `agradecen`]
+      },
+      {
+        id: `aparecer`,
+        infinitive: `aparecer`,
+        group: `cer`,
+        groupLabel: `Група 1 · -cer (yo → -zco)`,
+        uk: `з’являтися`,
+        forms: [`aparezco`, `apareces`, `aparece`, `aparecemos`, `aparecéis`, `aparecen`]
+      },
+      {
+        id: `crecer`,
+        infinitive: `crecer`,
+        group: `cer`,
+        groupLabel: `Група 1 · -cer (yo → -zco)`,
+        uk: `рости`,
+        forms: [`crezco`, `creces`, `crece`, `crecemos`, `crecéis`, `crecen`]
+      },
+      {
+        id: `enriquecer`,
+        infinitive: `enriquecer`,
+        group: `cer`,
+        groupLabel: `Група 1 · -cer (yo → -zco)`,
+        uk: `збагачувати`,
+        forms: [`enriquezco`, `enriqueces`, `enriquece`, `enriquecemos`, `enriquecéis`, `enriquecen`]
+      },
+      {
+        id: `establecer`,
+        infinitive: `establecer`,
+        group: `cer`,
+        groupLabel: `Група 1 · -cer (yo → -zco)`,
+        uk: `встановлювати`,
+        forms: [`establezco`, `estableces`, `establece`, `establecemos`, `establecéis`, `establecen`]
+      },
+      {
+        id: `fortalecer`,
+        infinitive: `fortalecer`,
+        group: `cer`,
+        groupLabel: `Група 1 · -cer (yo → -zco)`,
+        uk: `зміцнювати`,
+        forms: [`fortalezco`, `fortaleces`, `fortalece`, `fortalecemos`, `fortalecéis`, `fortalecen`]
+      },
+      {
+        id: `favorecer`,
+        infinitive: `favorecer`,
+        group: `cer`,
+        groupLabel: `Група 1 · -cer (yo → -zco)`,
+        uk: `сприяти`,
+        forms: [`favorezco`, `favoreces`, `favorece`, `favorecemos`, `favorecéis`, `favorecen`]
+      },
+      {
+        id: `nacer`,
+        infinitive: `nacer`,
+        group: `cer`,
+        groupLabel: `Група 1 · -cer (yo → -zco)`,
+        uk: `народжуватись`,
+        forms: [`nazco`, `naces`, `nace`, `nacemos`, `nacéis`, `nacen`]
+      },
+
+      // Group 2: -ducir (yo -> -duzco) & similar
+      {
+        id: `traducir`,
+        infinitive: `traducir`,
+        group: `ducir`,
+        groupLabel: `Група 2 · -ducir (yo → -duzco)`,
+        uk: `перекладати`,
+        forms: [`traduzco`, `traduces`, `traduce`, `traducimos`, `traducís`, `traducen`]
+      },
+      {
+        id: `conducir`,
+        infinitive: `conducir`,
+        group: `ducir`,
+        groupLabel: `Група 2 · -ducir (yo → -duzco)`,
+        uk: `водити авто`,
+        forms: [`conduzco`, `conduces`, `conduce`, `conducimos`, `conducís`, `conducen`]
+      },
+      {
+        id: `producir`,
+        infinitive: `producir`,
+        group: `ducir`,
+        groupLabel: `Група 2 · -ducir (yo → -duzco)`,
+        uk: `виробляти, виготовляти`,
+        forms: [`produzco`, `produces`, `produce`, `producimos`, `producís`, `producen`]
+      },
+      {
+        id: `reproducir`,
+        infinitive: `reproducir`,
+        group: `ducir`,
+        groupLabel: `Група 2 · -ducir (yo → -duzco)`,
+        uk: `відтворювати`,
+        forms: [`reproduzco`, `reproduces`, `reproduce`, `reproducimos`, `reproducís`, `reproducen`]
+      },
+      {
+        id: `introducir`,
+        infinitive: `introducir`,
+        group: `ducir`,
+        groupLabel: `Група 2 · -ducir (yo → -duzco)`,
+        uk: `вводити; знайомити когось, запроваджувати`,
+        forms: [`introduzco`, `introduces`, `introduce`, `introducimos`, `introducís`, `introducen`]
+      },
+      {
+        id: `parecer`,
+        infinitive: `parecer`,
+        group: `ducir`,
+        groupLabel: `Група 2 · близьке на -cer (yo → -zco)`,
+        uk: `здаватись, мати вигляд як`,
+        forms: [`parezco`, `pareces`, `parece`, `parecemos`, `parecéis`, `parecen`]
+      },
+      {
+        id: `pertenecer`,
+        infinitive: `pertenecer (a)`,
+        group: `ducir`,
+        groupLabel: `Група 2 · близьке на -cer (yo → -zco)`,
+        uk: `належати (комусь)`,
+        forms: [`pertenezco`, `perteneces`, `pertenece`, `pertenecemos`, `pertenecéis`, `pertenecen`]
+      },
+      {
+        id: `ofrecer`,
+        infinitive: `ofrecer`,
+        group: `ducir`,
+        groupLabel: `Група 2 · близьке на -cer (yo → -zco)`,
+        uk: `пропонувати`,
+        forms: [`ofrezco`, `ofreces`, `ofrece`, `ofrecemos`, `ofrecéis`, `ofrecen`]
+      },
+
+      // Group 3: -uir (yo -> -uyo, tú -> -uyes...)
+      {
+        id: `construir`,
+        infinitive: `construir`,
+        group: `uir`,
+        groupLabel: `Група 3 · -uir (yo → -uyo)`,
+        uk: `будувати`,
+        forms: [`construyo`, `construyes`, `construye`, `construimos`, `construís`, `construyen`]
+      },
+      {
+        id: `destruir`,
+        infinitive: `destruir`,
+        group: `uir`,
+        groupLabel: `Група 3 · -uir (yo → -uyo)`,
+        uk: `руйнувати`,
+        forms: [`destruyo`, `destruyes`, `destruye`, `destruimos`, `destruís`, `destruyen`]
+      },
+      {
+        id: `influir`,
+        infinitive: `influir`,
+        group: `uir`,
+        groupLabel: `Група 3 · -uir (yo → -uyo)`,
+        uk: `впливати`,
+        forms: [`influyo`, `influyes`, `influye`, `influimos`, `influís`, `influyen`]
+      },
+      {
+        id: `huir`,
+        infinitive: `huir`,
+        group: `uir`,
+        groupLabel: `Група 3 · -uir (yo → -uyo)`,
+        uk: `тікати`,
+        forms: [`huyo`, `huyes`, `huye`, `huimos`, `huis`, `huyen`],
+        altForms: { 4: [`huís`] }
+      },
+      {
+        id: `sustituir`,
+        infinitive: `sustituir (a)`,
+        group: `uir`,
+        groupLabel: `Група 3 · -uir (yo → -uyo)`,
+        uk: `замінювати`,
+        forms: [`sustituyo`, `sustituyes`, `sustituye`, `sustituimos`, `sustituís`, `sustituyen`]
+      },
+      {
+        id: `incluir`,
+        infinitive: `incluir`,
+        group: `uir`,
+        groupLabel: `Група 3 · -uir (yo → -uyo)`,
+        uk: `включати в себе`,
+        forms: [`incluyo`, `incluyes`, `incluye`, `incluimos`, `incluís`, `incluyen`]
+      }
+    ];
+
+    // =========================================================================
+    // DATA: 30 Practical Spanish Gap-Fill Exercises (5 sets x 6, 100% Spanish)
+    // =========================================================================
+    const EXERCISE_SETS = [
+      [
+        { id: `ex1`, before: `Yo no`, verb: `conocer`, after: `bien esta ciudad todavía.`, answer: `conozco` },
+        { id: `ex2`, before: `¿Tú`, verb: `conducir`, after: `todos los días al trabajo?`, answer: `conduces` },
+        { id: `ex3`, before: `Los arquitectos`, verb: `construir`, after: `un puente nuevo sobre el río.`, answer: `construyen` },
+        { id: `ex4`, before: `Nosotros`, verb: `agradecer`, after: `mucho vuestra ayuda.`, answer: `agradecemos` },
+        { id: `ex5`, before: `La profesora`, verb: `traducir`, after: `el texto del español al inglés.`, answer: `traduce` },
+        { id: `ex6`, before: `¡Cuidado! Esos niños`, verb: `huir`, after: `del perro grande.`, answer: `huyen` }
+      ],
+      [
+        { id: `ex7`, before: `Yo siempre`, verb: `traducir`, after: `los documentos por la mañana.`, answer: `traduzco` },
+        { id: `ex8`, before: `Esta fábrica`, verb: `producir`, after: `zapatos de muy buena calidad.`, answer: `produce` },
+        { id: `ex9`, before: `Tú`, verb: `parecer`, after: `muy cansado hoy, ¿qué te pasa?`, answer: `pareces` },
+        { id: `ex10`, before: `Yo`, verb: `construir`, after: `una casa pequeña en el campo con mi familia.`, answer: `construyo` },
+        { id: `ex11`, before: `¿Vosotros`, verb: `conocer`, after: `a los nuevos vecinos del cuarto piso?`, answer: `conocéis` },
+        { id: `ex12`, before: `Las lluvias fuertes`, verb: `destruir`, after: `los caminos de la montaña.`, answer: `destruyen` }
+      ],
+      [
+        { id: `ex13`, before: `Yo`, verb: `ofrecer`, after: `un café a todos mis invitados.`, answer: `ofrezco` },
+        { id: `ex14`, before: `Estos libros antiguos`, verb: `pertenecer`, after: `a la biblioteca municipal.`, answer: `pertenecen` },
+        { id: `ex15`, before: `El sol`, verb: `aparecer`, after: `detrás de las montañas a las siete.`, answer: `aparece` },
+        { id: `ex16`, before: `Las plantas`, verb: `crecer`, after: `muy rápido en primavera.`, answer: `crecen` },
+        { id: `ex17`, before: `Nosotros`, verb: `incluir`, after: `todas las fotos en el álbum digital.`, answer: `incluimos` },
+        { id: `ex18`, before: `Los amigos`, verb: `influir`, after: `mucho en nuestras decisiones.`, answer: `influyen` }
+      ],
+      [
+        { id: `ex19`, before: `Yo`, verb: `introducir`, after: `la clave correcta en la computadora.`, answer: `introduzco` },
+        { id: `ex20`, before: `El ejercicio diario`, verb: `fortalecer`, after: `los músculos del cuerpo.`, answer: `fortalece` },
+        { id: `ex21`, before: `Vosotros`, verb: `sustituir`, after: `el azúcar por miel en esta receta.`, answer: `sustituís` },
+        { id: `ex22`, before: `La lectura`, verb: `enriquecer`, after: `nuestro vocabulario cada día.`, answer: `enriquece` },
+        { id: `ex23`, before: `El gobierno`, verb: `establecer`, after: `nuevas reglas para el tráfico.`, answer: `establece` },
+        { id: `ex24`, before: `Este clima suave`, verb: `favorecer`, after: `el cultivo de naranjas.`, answer: `favorece` }
+      ],
+      [
+        { id: `ex25`, before: `En primavera`, verb: `nacer`, after: `muchos corderos en la granja.`, answer: `nacen` },
+        { id: `ex26`, before: `Este aparato moderno`, verb: `reproducir`, after: `música con gran claridad.`, answer: `reproduce` },
+        { id: `ex27`, before: `Yo`, verb: `conducir`, after: `con mucho cuidado cuando llueve.`, answer: `conduzco` },
+        { id: `ex28`, before: `Yo`, verb: `parecer`, after: `tranquilo, pero estoy un poco nervioso.`, answer: `parezco` },
+        { id: `ex29`, before: `Yo`, verb: `influir`, after: `poco en la opinión del grupo.`, answer: `influyo` },
+        { id: `ex30`, before: `¿Vosotros`, verb: `traducir`, after: `estas cartas para mañana?`, answer: `traducís` }
+      ]
+    ];
+
+    // =========================================================================
+    // STATE
+    // =========================================================================
+    let appState = {
+      flashcardGroup: `all`,
+      flashcardIndex: 0,
+      flashcardView: `deck`,
+      knownVerbs: [],
+      botaVerbId: `conocer`,
+      masteredBootVerbs: [],
+      currentExSet: 0,
+      exAnswers: {},
+      exChecked: {}
+    };
+
+    let deckIds = VERBS.map(function (v) { return v.id; });
+    let isCardFlipped = false;
+    let gridFlippedIds = {};
+    let lastFocusedInput = null;
+
+    // Track last focused text input for Spanish diacritics bar
+    document.addEventListener(`focusin`, function (e) {
+      if (e.target && e.target.tagName === `INPUT` && e.target.type === `text`) {
+        lastFocusedInput = e.target;
+      }
+    });
+
+    function normalizeSpanish(str) {
+      return String(str || ``).trim().toLowerCase().replace(/\s+/g, ` `);
+    }
+
+    function stripAccents(str) {
+      return str.normalize(`NFD`).replace(/[\u0300-\u036f]/g, ``);
+    }
+
+    function insertAccentChar(ch) {
+      if (!lastFocusedInput || !document.body.contains(lastFocusedInput)) {
+        const fallback = document.getElementById(`bota-in-0`);
+        if (fallback) lastFocusedInput = fallback;
+      }
+      if (!lastFocusedInput) return;
+      const start = lastFocusedInput.selectionStart || 0;
+      const end = lastFocusedInput.selectionEnd || 0;
+      const val = lastFocusedInput.value;
+      lastFocusedInput.value = val.slice(0, start) + ch + val.slice(end);
+      lastFocusedInput.focus();
+      const nextPos = start + ch.length;
+      if (typeof lastFocusedInput.setSelectionRange === `function`) {
+        lastFocusedInput.setSelectionRange(nextPos, nextPos);
+      }
+      lastFocusedInput.dispatchEvent(new Event(`input`, { bubbles: true }));
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        await window.notebookAppApi.setAppState(appState);
+      }
+    }
+
+    // =========================================================================
+    // KPI SYNC
+    // =========================================================================
+    function updateKpis() {
+      const knownCount = appState.knownVerbs.length;
+      const bootCount = appState.masteredBootVerbs.length;
+      let exCount = 0;
+      EXERCISE_SETS.forEach(function (setItems) {
+        setItems.forEach(function (item) {
+          if (appState.exChecked[item.id] === true) exCount += 1;
+        });
+      });
+
+      const kpiFc = document.getElementById(`kpi-flashcards`);
+      if (kpiFc) kpiFc.textContent = `${knownCount} / 23`;
+
+      const fcPill = document.getElementById(`flashcard-mastered-pill`);
+      if (fcPill) fcPill.textContent = `Вивчено: ${knownCount} / 23`;
+
+      const kpiBota = document.getElementById(`kpi-bota`);
+      if (kpiBota) kpiBota.textContent = `${bootCount} / 23`;
+
+      const botaPill = document.getElementById(`bota-mastered-pill`);
+      if (botaPill) botaPill.textContent = `Відпрацьовано: ${bootCount} / 23`;
+
+      const kpiEx = document.getElementById(`kpi-exercises`);
+      if (kpiEx) kpiEx.textContent = `${exCount} / 30`;
+
+      const exPill = document.getElementById(`ex-score-pill`);
+      if (exPill) exPill.textContent = `Правильно: ${exCount} / 30`;
+    }
+
+    // =========================================================================
+    // SECTION 1: FLASHCARDS
+    // =========================================================================
+    function getFilteredVerbs() {
+      if (appState.flashcardGroup === `all`) return VERBS;
+      return VERBS.filter(function (v) { return v.group === appState.flashcardGroup; });
+    }
+
+    function rebuildDeckIds() {
+      deckIds = getFilteredVerbs().map(function (v) { return v.id; });
+      if (appState.flashcardIndex >= deckIds.length) {
+        appState.flashcardIndex = 0;
+      }
+    }
+
+    function setFlashcardGroup(group) {
+      appState.flashcardGroup = group;
+      appState.flashcardIndex = 0;
+      isCardFlipped = false;
+      rebuildDeckIds();
+
+      const pills = document.querySelectorAll(`#flashcards .filter-pill`);
+      pills.forEach(function (btn) {
+        btn.setAttribute(`aria-pressed`, btn.dataset.group === group ? `true` : `false`);
+      });
+
+      renderFlashcards();
+      persistState();
+    }
+
+    function toggleFlashcardView() {
+      appState.flashcardView = appState.flashcardView === `deck` ? `grid` : `deck`;
+      renderFlashcards();
+      persistState();
+    }
+
+    function shuffleFlashcards() {
+      for (let i = deckIds.length - 1; i > 0; i -= 1) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = deckIds[i];
+        deckIds[i] = deckIds[j];
+        deckIds[j] = tmp;
+      }
+      appState.flashcardIndex = 0;
+      isCardFlipped = false;
+      renderFlashcards();
+      persistState();
+    }
+
+    function flipMainCard() {
+      isCardFlipped = !isCardFlipped;
+      const card = document.getElementById(`main-flashcard`);
+      if (card) {
+        card.classList.toggle(`is-flipped`, isCardFlipped);
+        card.setAttribute(`aria-pressed`, isCardFlipped ? `true` : `false`);
+      }
+    }
+
+    function nextFlashcard() {
+      if (deckIds.length === 0) return;
+      appState.flashcardIndex = (appState.flashcardIndex + 1) % deckIds.length;
+      isCardFlipped = false;
+      renderFlashcards();
+      persistState();
+    }
+
+    function prevFlashcard() {
+      if (deckIds.length === 0) return;
+      appState.flashcardIndex = (appState.flashcardIndex - 1 + deckIds.length) % deckIds.length;
+      isCardFlipped = false;
+      renderFlashcards();
+      persistState();
+    }
+
+    function toggleCardKnown() {
+      const currentId = deckIds[appState.flashcardIndex];
+      if (!currentId) return;
+      const idx = appState.knownVerbs.indexOf(currentId);
+      if (idx === -1) {
+        appState.knownVerbs.push(currentId);
+      } else {
+        appState.knownVerbs.splice(idx, 1);
+      }
+      renderFlashcards();
+      updateKpis();
+      persistState();
+    }
+
+    function markCardRepeat() {
+      const currentId = deckIds[appState.flashcardIndex];
+      if (!currentId) return;
+      const idx = appState.knownVerbs.indexOf(currentId);
+      if (idx !== -1) {
+        appState.knownVerbs.splice(idx, 1);
+      }
+      nextFlashcard();
+      updateKpis();
+    }
+
+    function toggleMiniCard(verbId) {
+      gridFlippedIds[verbId] = !gridFlippedIds[verbId];
+      renderFlashcardGrid();
+    }
+
+    function renderFlashcardGrid() {
+      const gridEl = document.getElementById(`flashcard-grid-view`);
+      if (!gridEl) return;
+      gridEl.innerHTML = ``;
+      deckIds.forEach(function (id) {
+        const verb = VERBS.find(function (v) { return v.id === id; });
+        if (!verb) return;
+        const flipped = Boolean(gridFlippedIds[id]);
+        const known = appState.knownVerbs.indexOf(id) !== -1;
+
+        const btn = document.createElement(`button`);
+        btn.type = `button`;
+        btn.className = `mini-card` + (flipped ? ` is-flipped` : ``);
+        btn.setAttribute(`aria-pressed`, flipped ? `true` : `false`);
+        btn.onclick = function () { toggleMiniCard(id); };
+
+        if (!flipped) {
+          btn.innerHTML = `
+            <span class="mini-card-sub">${verb.groupLabel}</span>
+            <span class="mini-card-es" lang="es">${verb.infinitive}</span>
+            <span class="mini-card-sub">${known ? `✓ Вивчено · Натисніть` : `Натисніть для перекладу`}</span>
+          `;
+        } else {
+          btn.innerHTML = `
+            <span class="mini-card-sub" lang="es">${verb.infinitive}</span>
+            <span class="mini-card-uk">${verb.uk}</span>
+            <span class="mini-card-sub" lang="es">yo ${verb.forms[0]}</span>
+          `;
+        }
+        gridEl.appendChild(btn);
+      });
+    }
+
+    function renderFlashcards() {
+      const deckView = document.getElementById(`flashcard-deck-view`);
+      const gridView = document.getElementById(`flashcard-grid-view`);
+      const modeBtn = document.getElementById(`btn-view-mode`);
+
+      if (appState.flashcardView === `grid`) {
+        if (deckView) deckView.hidden = true;
+        if (gridView) gridView.hidden = false;
+        if (modeBtn) modeBtn.textContent = `Режим колоди`;
+        renderFlashcardGrid();
+        return;
+      }
+
+      if (deckView) deckView.hidden = false;
+      if (gridView) gridView.hidden = true;
+      if (modeBtn) modeBtn.textContent = `Сітка карток`;
+
+      const currentId = deckIds[appState.flashcardIndex] || deckIds[0];
+      const verb = VERBS.find(function (v) { return v.id === currentId; });
+      if (!verb) return;
+
+      const card = document.getElementById(`main-flashcard`);
+      if (card) {
+        card.classList.toggle(`is-flipped`, isCardFlipped);
+        card.setAttribute(`aria-pressed`, isCardFlipped ? `true` : `false`);
+      }
+
+      const frontGroup = document.getElementById(`fc-front-group`);
+      const frontVerb = document.getElementById(`fc-front-verb`);
+      const backUk = document.getElementById(`fc-back-uk`);
+      const backYo = document.getElementById(`fc-back-yo`);
+      const backInf = document.getElementById(`fc-back-inf`);
+      const counter = document.getElementById(`flashcard-counter`);
+      const statusTag = document.getElementById(`flashcard-status-tag`);
+      const knownBtn = document.getElementById(`btn-mark-known`);
+
+      if (frontGroup) frontGroup.textContent = verb.groupLabel;
+      if (frontVerb) frontVerb.textContent = verb.infinitive;
+      if (backUk) backUk.textContent = verb.uk;
+      if (backYo) backYo.textContent = `yo ${verb.forms[0]}`;
+      if (backInf) backInf.textContent = verb.infinitive;
+      if (counter) counter.textContent = `Картка ${appState.flashcardIndex + 1} з ${deckIds.length}`;
+
+      const isKnown = appState.knownVerbs.indexOf(verb.id) !== -1;
+      if (statusTag) {
+        statusTag.textContent = isKnown ? `✓ Відмічено як вивчене` : `На вивченні`;
+        statusTag.style.color = isKnown ? `var(--tertiary)` : `var(--on-surface-variant)`;
+      }
+      if (knownBtn) {
+        knownBtn.textContent = isKnown ? `Вивчено ✓` : `Знаю ✓`;
+      }
+    }
+
+    // =========================================================================
+    // SECTION 2: LA BOTA TRAINER
+    // =========================================================================
+    function populateBotaSelect() {
+      const sel = document.getElementById(`bota-verb-select`);
+      if (!sel) return;
+      sel.innerHTML = ``;
+
+      const groups = [
+        { key: `cer`, label: `Група 1: дієслова на -cer (yo → -zco)` },
+        { key: `ducir`, label: `Група 2: дієслова на -ducir та близькі` },
+        { key: `uir`, label: `Група 3: дієслова на -uir (yo → -uyo)` }
+      ];
+
+      groups.forEach(function (grp) {
+        const og = document.createElement(`optgroup`);
+        og.label = grp.label;
+        VERBS.filter(function (v) { return v.group === grp.key; }).forEach(function (v) {
+          const opt = document.createElement(`option`);
+          opt.value = v.id;
+          const done = appState.masteredBootVerbs.indexOf(v.id) !== -1 ? ` ✓` : ``;
+          opt.textContent = `${v.infinitive}${done}`;
+          og.appendChild(opt);
+        });
+        sel.appendChild(og);
+      });
+
+      sel.value = appState.botaVerbId;
+    }
+
+    function selectBotaVerb(verbId) {
+      appState.botaVerbId = verbId;
+      clearBota();
+      persistState();
+    }
+
+    function pickRandomBotaVerb() {
+      const candidates = VERBS.filter(function (v) { return v.id !== appState.botaVerbId; });
+      const chosen = candidates[Math.floor(Math.random() * candidates.length)] || VERBS[0];
+      appState.botaVerbId = chosen.id;
+      const sel = document.getElementById(`bota-verb-select`);
+      if (sel) sel.value = chosen.id;
+      clearBota();
+      persistState();
+    }
+
+    function nextBotaVerb() {
+      const idx = VERBS.findIndex(function (v) { return v.id === appState.botaVerbId; });
+      const next = VERBS[(idx + 1) % VERBS.length];
+      appState.botaVerbId = next.id;
+      const sel = document.getElementById(`bota-verb-select`);
+      if (sel) sel.value = next.id;
+      clearBota();
+      persistState();
+    }
+
+    function clearBota() {
+      for (let i = 0; i < 6; i += 1) {
+        const inp = document.getElementById(`bota-in-${i}`);
+        const st = document.getElementById(`bota-st-${i}`);
+        if (inp) {
+          inp.value = ``;
+          inp.classList.remove(`is-correct`, `is-wrong`);
+        }
+        if (st) {
+          st.textContent = ``;
+          st.className = `status-badge`;
+        }
+      }
+      const fb = document.getElementById(`bota-feedback`);
+      if (fb) {
+        fb.textContent = ``;
+        fb.className = `feedback-banner`;
+      }
+    }
+
+    function checkBota() {
+      const verb = VERBS.find(function (v) { return v.id === appState.botaVerbId; });
+      if (!verb) return;
+
+      let correctCount = 0;
+      let accentIssue = false;
+
+      for (let i = 0; i < 6; i += 1) {
+        const inp = document.getElementById(`bota-in-${i}`);
+        const st = document.getElementById(`bota-st-${i}`);
+        if (!inp || !st) continue;
+
+        const userVal = normalizeSpanish(inp.value);
+        const expected = verb.forms[i];
+        const alts = (verb.altForms && verb.altForms[i]) ? verb.altForms[i] : [];
+
+        const isRight = userVal === expected || alts.indexOf(userVal) !== -1;
+
+        inp.classList.remove(`is-correct`, `is-wrong`);
+        if (isRight) {
+          correctCount += 1;
+          inp.classList.add(`is-correct`);
+          st.textContent = `✓`;
+          st.className = `status-badge status-ok`;
+        } else {
+          inp.classList.add(`is-wrong`);
+          st.textContent = `✕`;
+          st.className = `status-badge status-err`;
+          if (userVal && stripAccents(userVal) === stripAccents(expected)) {
+            accentIssue = true;
+          }
+        }
+      }
+
+      const fb = document.getElementById(`bota-feedback`);
+      if (fb) {
+        if (correctCount === 6) {
+          fb.textContent = `6 з 6 правильно! Дієслово «${verb.infinitive}» успішно відпрацьовано.`;
+          fb.className = `feedback-banner is-visible is-success`;
+          if (appState.masteredBootVerbs.indexOf(verb.id) === -1) {
+            appState.masteredBootVerbs.push(verb.id);
+            populateBotaSelect();
+            updateKpis();
+            persistState();
+          }
+        } else {
+          const accentNote = accentIssue ? ` Зверніть увагу на наголос (á, é, í, ó, ú).` : ``;
+          fb.textContent = `Правильно ${correctCount} з 6. Перевірте виділені форми.${accentNote}`;
+          fb.className = `feedback-banner is-visible is-error`;
+        }
+      }
+    }
+
+    // =========================================================================
+    // SECTION 3: PRACTICAL SENTENCE EXERCISES (100% SPANISH CONTENT)
+    // =========================================================================
+    function renderExerciseSet() {
+      const listEl = document.getElementById(`exercise-list`);
+      if (!listEl) return;
+      listEl.innerHTML = ``;
+
+      const pills = document.querySelectorAll(`#ex-set-pills .filter-pill`);
+      pills.forEach(function (btn) {
+        btn.setAttribute(`aria-pressed`, Number(btn.dataset.set) === appState.currentExSet ? `true` : `false`);
+      });
+
+      const items = EXERCISE_SETS[appState.currentExSet] || EXERCISE_SETS[0];
+      items.forEach(function (item, idx) {
+        const globalNum = appState.currentExSet * 6 + idx + 1;
+        const savedVal = appState.exAnswers[item.id] || ``;
+        const checkedState = appState.exChecked[item.id];
+
+        const card = document.createElement(`div`);
+        card.className = `ex-card`;
+
+        const label = document.createElement(`label`);
+        label.className = `ex-label`;
+        label.setAttribute(`for`, `ex-in-${item.id}`);
+        label.innerHTML = `
+          <span class="ex-num">${globalNum}</span>
+          <span>${item.before} <span class="ex-blank-mark">_____</span> <strong>(${item.verb})</strong> ${item.after}</span>
+        `;
+
+        const row = document.createElement(`div`);
+        row.className = `ex-input-row`;
+
+        const inp = document.createElement(`input`);
+        inp.type = `text`;
+        inp.id = `ex-in-${item.id}`;
+        inp.className = `input-control`;
+        inp.autocomplete = `off`;
+        inp.autocapitalize = `none`;
+        inp.spellcheck = false;
+        inp.value = savedVal;
+
+        if (checkedState === true) {
+          inp.classList.add(`is-correct`);
+        } else if (checkedState === false) {
+          inp.classList.add(`is-wrong`);
+        }
+
+        const msg = document.createElement(`span`);
+        msg.className = `ex-item-msg`;
+        msg.id = `ex-msg-${item.id}`;
+        if (checkedState === true) {
+          msg.textContent = `✓ Correcto`;
+          msg.style.color = `var(--positive)`;
+        } else if (checkedState === false) {
+          msg.textContent = `✕ Revisa la forma`;
+          msg.style.color = `var(--error)`;
+        }
+
+        inp.addEventListener(`input`, function () {
+          appState.exAnswers[item.id] = inp.value;
+          if (appState.exChecked[item.id] !== undefined) {
+            delete appState.exChecked[item.id];
+            inp.classList.remove(`is-correct`, `is-wrong`);
+            msg.textContent = ``;
+            updateKpis();
+          }
+          persistState();
+        });
+
+        row.appendChild(inp);
+        row.appendChild(msg);
+        card.appendChild(label);
+        card.appendChild(row);
+        listEl.appendChild(card);
+      });
+
+      const fb = document.getElementById(`ex-feedback`);
+      if (fb) {
+        fb.textContent = ``;
+        fb.className = `feedback-banner`;
+      }
+    }
+
+    function selectExerciseSet(setIdx) {
+      appState.currentExSet = setIdx;
+      renderExerciseSet();
+      persistState();
+    }
+
+    function nextExerciseSet() {
+      appState.currentExSet = (appState.currentExSet + 1) % EXERCISE_SETS.length;
+      renderExerciseSet();
+      persistState();
+    }
+
+    function clearExercises() {
+      const items = EXERCISE_SETS[appState.currentExSet] || [];
+      items.forEach(function (item) {
+        delete appState.exAnswers[item.id];
+        delete appState.exChecked[item.id];
+      });
+      renderExerciseSet();
+      updateKpis();
+      persistState();
+    }
+
+    function checkExercises() {
+      const items = EXERCISE_SETS[appState.currentExSet] || [];
+      let rightCount = 0;
+      let accentIssue = false;
+
+      items.forEach(function (item) {
+        const inp = document.getElementById(`ex-in-${item.id}`);
+        const msg = document.getElementById(`ex-msg-${item.id}`);
+        if (!inp || !msg) return;
+
+        const val = normalizeSpanish(inp.value);
+        appState.exAnswers[item.id] = inp.value;
+        const ok = val === item.answer;
+
+        inp.classList.remove(`is-correct`, `is-wrong`);
+        if (ok) {
+          rightCount += 1;
+          appState.exChecked[item.id] = true;
+          inp.classList.add(`is-correct`);
+          msg.textContent = `✓ Correcto`;
+          msg.style.color = `var(--positive)`;
+        } else {
+          appState.exChecked[item.id] = false;
+          inp.classList.add(`is-wrong`);
+          if (val && stripAccents(val) === stripAccents(item.answer)) {
+            accentIssue = true;
+            msg.textContent = `✕ Revisa la tilde`;
+          } else {
+            msg.textContent = `✕ Revisa la forma`;
+          }
+          msg.style.color = `var(--error)`;
+        }
+      });
+
+      const fb = document.getElementById(`ex-feedback`);
+      if (fb) {
+        if (rightCount === items.length) {
+          fb.textContent = `¡Excelente! Усі ${items.length} речень цієї серії виконано правильно.`;
+          fb.className = `feedback-banner is-visible is-success`;
+        } else {
+          const note = accentIssue ? ` Зверніть увагу на графічний наголос (tilde).` : ``;
+          fb.textContent = `Правильно ${rightCount} з ${items.length}.${note}`;
+          fb.className = `feedback-banner is-visible is-error`;
+        }
+      }
+
+      updateKpis();
+      persistState();
+    }
+
+    // =========================================================================
+    // INITIALIZATION & STATE RESTORE
+    // =========================================================================
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (typeof saved.flashcardGroup === `string`) appState.flashcardGroup = saved.flashcardGroup;
+            if (typeof saved.flashcardIndex === `number`) appState.flashcardIndex = saved.flashcardIndex;
+            if (typeof saved.flashcardView === `string`) appState.flashcardView = saved.flashcardView;
+            if (Array.isArray(saved.knownVerbs)) appState.knownVerbs = saved.knownVerbs;
+            if (typeof saved.botaVerbId === `string`) appState.botaVerbId = saved.botaVerbId;
+            if (Array.isArray(saved.masteredBootVerbs)) appState.masteredBootVerbs = saved.masteredBootVerbs;
+            if (typeof saved.currentExSet === `number`) appState.currentExSet = saved.currentExSet;
+            if (saved.exAnswers && typeof saved.exAnswers === `object`) appState.exAnswers = saved.exAnswers;
+            if (saved.exChecked && typeof saved.exChecked === `object`) appState.exChecked = saved.exChecked;
+          }
+        }
+      } catch (err) {
+        // Continue cleanly with default state
+      }
+
+      // Sync group filter pills on restore
+      const fcPills = document.querySelectorAll(`#flashcards .filter-pill`);
+      fcPills.forEach(function (btn) {
+        btn.setAttribute(`aria-pressed`, btn.dataset.group === appState.flashcardGroup ? `true` : `false`);
+      });
+
+      rebuildDeckIds();
+      renderFlashcards();
+      populateBotaSelect();
+      renderExerciseSet();
+      updateKpis();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
